@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=0.8, user-scalable=yes">
+    <title>Tzaneen Zamat Khana</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f0f0f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 10px;
+        }
+        .board {
+            max-width: 1400px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 3px solid #c9a227;
+            transform: scale(0.95);
+            transform-origin: top center;
+        }
+        
+        /* Header */
+        .header {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        .header h1 {
+            font-size: 48px;
+            color: #1b4d1b;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+        .header h2 {
+            font-size: 36px;
+            color: #c9a227;
+            font-weight: normal;
+            margin: 2px 0 10px 0;
+        }
+        
+        /* Date Bar */
+        .date-bar {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            background: #e6f2e6;
+            border: 2px solid #c9a227;
+            padding: 10px 20px;
+            border-radius: 40px;
+            margin: 10px 0;
+            font-size: 24px;
+            color: #1b4d1b;
+            font-weight: bold;
+            flex-wrap: wrap;
+        }
+        .live-clock {
+            color: #c9a227;
+        }
+        
+        /* Salaah Link */
+        .salaah-link {
+            text-align: center;
+            margin: 5px 0 15px 0;
+        }
+        .salaah-link a {
+            color: #1b4d1b;
+            font-size: 20px;
+            text-decoration: none;
+            font-weight: bold;
+        }
+        
+        /* Prayer Grid */
+        .prayer-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .prayer-card {
+            background: #e6f2e6;
+            border: 3px solid #c9a227;
+            border-radius: 20px;
+            padding: 15px 10px;
+            text-align: center;
+        }
+        .prayer-card h3 {
+            font-size: 40px;
+            color: #1b4d1b;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #c9a227;
+            padding-bottom: 8px;
+        }
+        .prayer-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 10px;
+            font-size: 24px;
+            border-bottom: 1px solid #c9a227;
+        }
+        .prayer-row:last-child {
+            border-bottom: none;
+        }
+        .prayer-row span:first-child {
+            color: #1b4d1b;
+        }
+        .prayer-row .value {
+            font-weight: bold;
+            color: #1b4d1b;
+            font-size: 26px;
+        }
+        
+        /* Jummah */
+        .jummah-text {
+            font-size: 20px;
+            line-height: 1.4;
+            color: #1b4d1b;
+            font-weight: bold;
+        }
+        
+        /* Bottom Grid */
+        .bottom-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 8px;
+            margin: 15px 0;
+            background: #e6f2e6;
+            border: 3px solid #c9a227;
+            border-radius: 15px;
+            padding: 15px;
+        }
+        .time-item {
+            text-align: center;
+        }
+        .time-item .label {
+            font-size: 14px;
+            color: #1b4d1b;
+            font-weight: bold;
+            margin-bottom: 5px;
+            white-space: nowrap;
+        }
+        .time-item .value {
+            font-size: 22px;
+            font-weight: bold;
+            color: white;
+            background: #1b4d1b;
+            padding: 5px 8px;
+            border-radius: 10px;
+            display: inline-block;
+            min-width: 60px;
+        }
+        
+        /* Programs */
+        .programs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .program-box {
+            background: #1b4d1b;
+            border: 3px solid #c9a227;
+            border-radius: 15px;
+            padding: 15px;
+            color: white;
+        }
+        .program-box h3 {
+            font-size: 24px;
+            margin-bottom: 10px;
+            border-bottom: 3px solid #c9a227;
+            padding-bottom: 8px;
+        }
+        .program-box p {
+            font-size: 18px;
+            line-height: 1.5;
+            white-space: pre-line;
+        }
+        
+        /* Notices */
+        .notices {
+            background: #fff3cd;
+            border-left: 8px solid #c9a227;
+            border-right: 8px solid #c9a227;
+            padding: 15px;
+            margin: 15px 0 5px 0;
+            font-size: 22px;
+            font-weight: bold;
+            color: #1b4d1b;
+            text-align: center;
+            border-radius: 12px;
+        }
+        
+        /* Footer */
+        .footer {
+            text-align: center;
+            margin-top: 10px;
+            color: #1b4d1b;
+            font-size: 16px;
+        }
+
+        /* Responsive for smaller screens */
+        @media (max-width: 1200px) {
+            .board {
+                transform: scale(0.9);
+            }
+            .header h1 { font-size: 42px; }
+            .header h2 { font-size: 32px; }
+            .date-bar { font-size: 20px; }
+            .prayer-card h3 { font-size: 36px; }
+            .prayer-row { font-size: 22px; }
+            .bottom-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+    </style>
+</head>
+<body>
+    <div class="board">
+        <!-- Header -->
+        <div class="header">
+            <h1>TZANEEN ZAMAT KHANA</h1>
+            <h2>TZANEEN</h2>
+            
+            <div class="date-bar">
+                <span id="hijriDate">25 Sha'ban 1447</span>
+                <span>|</span>
+                <span id="gregorianDate">14 Feb 2026</span>
+                <span class="live-clock" id="liveClock">21:48:25</span>
+            </div>
+        </div>
+
+        <!-- Salaah Board Link -->
+        <div class="salaah-link">
+            <a href="#">View these times at salaahboard.co.za</a>
+        </div>
+
+        <!-- TOP ROW -->
+        <div class="prayer-grid">
+            <div class="prayer-card">
+                <h3>FAJAR</h3>
+                <div class="prayer-row"><span>Azaan</span><span class="value" id="fajrAzaan">4:40</span></div>
+                <div class="prayer-row"><span>Salaah</span><span class="value" id="fajrSalaah">5:10</span></div>
+            </div>
+            <div class="prayer-card">
+                <h3>ZUHR</h3>
+                <div class="prayer-row"><span>Azaan</span><span class="value" id="zuhrAzaan">1:00</span></div>
+                <div class="prayer-row"><span>Salaah</span><span class="value" id="zuhrSalaah">1:20</span></div>
+            </div>
+            <div class="prayer-card">
+                <h3>ASR</h3>
+                <div class="prayer-row"><span>Azaan</span><span class="value" id="asrAzaan">5:15</span></div>
+                <div class="prayer-row"><span>Salaah</span><span class="value" id="asrSalaah">5:30</span></div>
+            </div>
+        </div>
+
+        <!-- MIDDLE ROW -->
+        <div class="prayer-grid">
+            <div class="prayer-card">
+                <h3>MAGHRIB</h3>
+                <div class="prayer-row"><span>Azaan</span><span class="value" id="maghribAzaan">6:44</span></div>
+                <div class="prayer-row"><span>Salaah</span><span class="value" id="maghribSalaah">6:44</span></div>
+            </div>
+            <div class="prayer-card">
+                <h3>ESHA</h3>
+                <div class="prayer-row"><span>Azaan</span><span class="value" id="eshaAzaan">8:15</span></div>
+                <div class="prayer-row"><span>Salaah</span><span class="value" id="eshaSalaah">8:30</span></div>
+            </div>
+            <div class="prayer-card">
+                <h3>JUMAH BY</h3>
+                <div class="jummah-text" id="jummahLine1">12.30 aazan khutba 1:00</div>
+                <div class="jummah-text" id="jummahLine2">12.30 KHUTBAH 13:00</div>
+            </div>
+        </div>
+
+        <!-- BOTTOM GRID -->
+        <div class="bottom-grid">
+            <div class="time-item"><div class="label">Sehri Ends</div><div class="value" id="sehriEnds">4:22</div></div>
+            <div class="time-item"><div class="label">Sunrise</div><div class="value" id="sunrise">5:46</div></div>
+            <div class="time-item"><div class="label">Ishaaq</div><div class="value" id="ishaaq">6:01</div></div>
+            <div class="time-item"><div class="label">Zawaal</div><div class="value" id="zawaal">12:14</div></div>
+            <div class="time-item"><div class="label">Asr Shafee</div><div class="value" id="asrShafee">3:41</div></div>
+            <div class="time-item"><div class="label">Asr Hanafi</div><div class="value" id="asrHanafi">4:48</div></div>
+            <div class="time-item"><div class="label">Sunset</div><div class="value" id="sunset">6:41</div></div>
+            <div class="time-item"><div class="label">Esha Awal</div><div class="value" id="eshaAwal">8:00</div></div>
+        </div>
+
+        <!-- PROGRAMS -->
+        <div class="programs">
+            <div class="program-box">
+                <h3>DAILY PROGRAMME</h3>
+                <p id="dailyProgram">• Fajr 5:10<br>• Zuhr 1:20<br>• Asr 5:30<br>• Maghrib 6:44<br>• Esha 8:30</p>
+            </div>
+            <div class="program-box">
+                <h3>WEEKLY PROGRAMME</h3>
+                <p id="weeklyProgram">• Mon: Hadith 7pm<br>• Tue: Quran 7pm<br>• Wed: Tafsir 7pm<br>• Thu: Dars 7pm<br>• Fri: Jummah 1pm</p>
+            </div>
+            <div class="program-box">
+                <h3>SALAAT TIME CHANGE</h3>
+                <p id="timeChange">Insha Allah as from Tuesday 17th February's Isha Jamaat 8:15</p>
+            </div>
+        </div>
+
+        <!-- NOTICES -->
+        <div class="notices" id="notices">
+            NOTICES • Jumuah Mubarak • New timings from 17th Feb
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            Automatic Prayer Time Board - Tzaneen
+        </div>
+    </div>
+
+    <script>
+        // Live Clock
+        function updateClock() {
+            const now = new Date();
+            document.getElementById('hijriDate').textContent = '25 Sha\'ban 1447';
+            document.getElementById('gregorianDate').textContent = now.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+            document.getElementById('liveClock').textContent = now.toLocaleTimeString('en-US', { hour12: false });
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // Load settings
+        function loadSettings() {
+            const settings = JSON.parse(localStorage.getItem('tzaneenSettings')) || {};
+            for (let [id, value] of Object.entries(settings)) {
+                const el = document.getElementById(id);
+                if (el) el.textContent = value;
+            }
+        }
+        
+        loadSettings();
+        setInterval(loadSettings, 5000);
+    </script>
+</body>
+</html>
